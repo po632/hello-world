@@ -1,14 +1,20 @@
 {
-  "name": "hello-world-website",
+  "name": "hello-world-ai-site",
   "version": "1.0.0",
-  "description": "My first AI-built Hello World website",
+  "description": "Hello World - 我的第一个 AI 网站（带落地页）",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev": "node server.js"
   },
+  "keywords": [
+    "nodejs",
+    "landing-page",
+    "hello-world"
+  ],
+  "author": "sunluyi01",
+  "license": "MIT",
   "engines": {
-    "node": ">=12.0.0"
-  },
-  "author": "Doubao",
-  "license": "MIT"
+    "node": ">=18"
+  }
 }
