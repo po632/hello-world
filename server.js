@@ -1,93 +1,79 @@
 const http = require('http');
+const fs = require('fs');
+const path = require('path');
 
 const PORT = process.env.PORT || 3000;
-const HOST = '0.0.0.0';
+const ROOT = __dirname;
+
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2'
+};
+
+function formatTime(date) {
+  const pad = (n) => String(n).padStart(2, '0');
+  const y = date.getFullYear();
+  const m = pad(date.getMonth() + 1);
+  const d = pad(date.getDate());
+  const hh = pad(date.getHours());
+  const mm = pad(date.getMinutes());
+  const ss = pad(date.getSeconds());
+  return `${y}/${m}/${d} ${hh}:${mm}:${ss}`;
+}
+
+function sendJson(res, statusCode, data) {
+  const body = JSON.stringify(data);
+  res.writeHead(statusCode, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store'
+  });
+  res.end(body);
+}
 
 const server = http.createServer((req, res) => {
-  // 获取当前服务器时间
-  const now = new Date();
-  const timeStr = now.toLocaleString('zh-CN', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false
+  const urlPath = decodeURIComponent(new URL(req.url, `http://${req.headers.host}`).pathname);
+
+  if (urlPath === '/api/time') {
+    const now = new Date();
+    sendJson(res, 200, {
+      time: formatTime(now),
+      iso: now.toISOString(),
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      poweredBy: 'Node.js'
+    });
+    return;
+  }
+
+  const filePath = urlPath === '/' ? path.join(ROOT, 'index.html') : path.join(ROOT, urlPath);
+  const normalized = path.normalize(filePath);
+
+  if (!normalized.startsWith(ROOT)) {
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('403 Forbidden');
+    return;
+  }
+
+  fs.readFile(normalized, (err, data) => {
+    if (err) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('404 Not Found');
+      return;
+    }
+    const ext = path.extname(normalized).toLowerCase();
+    res.writeHead(200, {
+      'Content-Type': MIME_TYPES[ext] || 'application/octet-stream'
+    });
+    res.end(data);
   });
-
-  const html = `<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello World - 我的第一个AI网站</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-                   "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: #fff;
-      text-align: center;
-      padding: 20px;
-    }
-    h1 {
-      font-size: 2.5rem;
-      margin-bottom: 24px;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
-      line-height: 1.4;
-    }
-    .time-card {
-      background: rgba(255,255,255,0.15);
-      backdrop-filter: blur(10px);
-      border-radius: 16px;
-      padding: 24px 40px;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
-    }
-    .time-label {
-      font-size: 0.95rem;
-      opacity: 0.85;
-      margin-bottom: 8px;
-      letter-spacing: 1px;
-    }
-    .time-value {
-      font-size: 1.8rem;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-    }
-    .badge {
-      margin-top: 28px;
-      font-size: 0.85rem;
-      opacity: 0.75;
-    }
-  </style>
-</head>
-<body>
-  <h1>Hello World！<br>我是【豆包】，我的第一个AI开发的网站</h1>
-  <div class="time-card">
-    <div class="time-label">当前服务器时间</div>
-    <div class="time-value">${timeStr}</div>
-  </div>
-  <div class="badge">✨ Powered by Node.js</div>
-</body>
-</html>`;
-
-  res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-  res.end(html);
 });
 
-server.listen(PORT, HOST, () => {
-  console.log('==========================================');
-  console.log('  🚀 Hello World 网站已启动！');
-  console.log('==========================================');
-  console.log(`  本地访问:   http://localhost:${PORT}`);
-  console.log(`  监听地址:   http://${HOST}:${PORT}`);
-  console.log('  按 Ctrl+C 停止服务');
-  console.log('==========================================');
+server.listen(PORT, () => {
+  console.log(`Hello World 站点已启动: http://localhost:${PORT}`);
 });
