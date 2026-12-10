@@ -3,673 +3,112 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World · 我的第一个 AI 网站</title>
-  <meta name="description" content="Hello World —— 我的第一个 AI 网站，由 Node.js 驱动，实时展示服务器时间。一个从零开始、持续生长的开源项目。" />
+  <title>正在跳转… · Hello World</title>
+  <meta name="robots" content="noindex" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>" />
+  <meta http-equiv="refresh" content="0; url=https://sunluyi01.rangzijigenghao.online/" />
   <style>
     :root {
       --bg: #070b18;
-      --bg-soft: #0c1224;
-      --card: rgba(255, 255, 255, 0.045);
-      --border: rgba(255, 255, 255, 0.1);
       --text: #eef2ff;
       --text-dim: #9aa6c8;
       --primary: #6d8bff;
       --accent: #22d3ee;
       --violet: #a78bfa;
-      --radius: 18px;
-      --shadow: 0 24px 70px rgba(4, 8, 24, 0.55);
     }
-
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
     body {
       font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-
-    .bg-decor {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(640px 420px at 12% -8%, rgba(109, 139, 255, 0.22), transparent 70%),
-        radial-gradient(560px 400px at 92% 8%, rgba(167, 139, 250, 0.16), transparent 70%),
-        radial-gradient(700px 480px at 50% 110%, rgba(34, 211, 238, 0.12), transparent 70%);
-    }
-
-    .bg-decor::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, #000 30%, transparent 100%);
-    }
-
-    .wrap { width: min(1120px, 92vw); margin: 0 auto; }
-
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(7, 11, 24, 0.72);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 66px;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      color: var(--text);
-      text-decoration: none;
-      font-size: 17px;
-    }
-
-    .logo-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
+      min-height: 100vh;
       display: grid;
       place-items: center;
-      font-size: 15px;
-      background: linear-gradient(135deg, var(--primary), var(--violet));
-      box-shadow: 0 6px 18px rgba(109, 139, 255, 0.4);
-    }
-
-    .nav-links { display: flex; gap: 6px; }
-
-    .nav-links a {
-      color: var(--text-dim);
-      text-decoration: none;
-      font-size: 14.5px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      transition: color 0.2s ease, background 0.2s ease;
-    }
-
-    .nav-links a:hover { color: var(--text); background: rgba(255, 255, 255, 0.07); }
-
-    .nav-cta {
-      padding: 8px 18px !important;
-      border: 1px solid var(--border);
-      color: var(--text) !important;
-      background: linear-gradient(135deg, rgba(109, 139, 255, 0.18), rgba(167, 139, 250, 0.18));
-    }
-
-    .hero { padding: 92px 0 64px; text-align: center; }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(109, 139, 255, 0.35);
-      background: rgba(109, 139, 255, 0.1);
-      color: #c3cffd;
-      font-size: 13.5px;
-      letter-spacing: 0.3px;
-    }
-
-    .badge .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
-      animation: pulse 2.2s infinite;
-    }
-
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55); }
-      70% { box-shadow: 0 0 0 10px rgba(74, 222, 128, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
-    }
-
-    h1 {
-      margin: 26px 0 18px;
-      font-size: clamp(46px, 9vw, 92px);
-      line-height: 1.06;
-      font-weight: 800;
-      letter-spacing: -1.5px;
-      background: linear-gradient(115deg, #ffffff 8%, #b9c6ff 42%, #8be9ff 68%, #c4b5fd 96%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero-sub {
-      max-width: 620px;
-      margin: 0 auto;
-      color: var(--text-dim);
-      font-size: clamp(15.5px, 2vw, 18px);
-    }
-
-    .clock-card {
-      margin: 44px auto 0;
-      max-width: 560px;
-      padding: 26px 30px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
-      box-shadow: var(--shadow);
+      text-align: center;
       position: relative;
       overflow: hidden;
     }
-
-    .clock-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(340px 120px at 50% 0%, rgba(109, 139, 255, 0.18), transparent 70%);
-      pointer-events: none;
+    .bg-decor {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(520px 360px at 12% -8%, rgba(109,139,255,.22), transparent 70%),
+        radial-gradient(480px 340px at 92% 8%, rgba(167,139,250,.16), transparent 70%),
+        radial-gradient(600px 420px at 50% 110%, rgba(34,211,238,.12), transparent 70%);
     }
-
-    .clock-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      letter-spacing: 0.6px;
-      color: var(--text-dim);
-      text-transform: uppercase;
+    .wrap { width: min(520px, 90vw); padding: 40px 20px; }
+    .spinner {
+      width: 56px; height: 56px; margin: 0 auto 28px;
+      border: 3px solid rgba(255,255,255,.12);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin .9s linear infinite;
     }
-
-    .clock-source {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12px;
-      color: #9ff5c9;
-      padding: 3px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(74, 222, 128, 0.3);
-      background: rgba(74, 222, 128, 0.08);
-    }
-
-    .clock-time {
-      margin: 14px 0 4px;
-      font-family: "SFMono-Regular", Consolas, "JetBrains Mono", monospace;
-      font-size: clamp(24px, 5vw, 40px);
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      font-variant-numeric: tabular-nums;
-      color: #eaf0ff;
-      text-shadow: 0 0 26px rgba(109, 139, 255, 0.35);
-    }
-
-    .clock-foot {
-      font-size: 13px;
-      color: var(--text-dim);
-    }
-
-    .clock-foot b { color: #9ad9ff; font-weight: 600; }
-
-    .hero-actions {
-      margin-top: 40px;
-      display: flex;
-      gap: 14px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 13px 28px;
-      border-radius: 999px;
-      font-size: 15px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-      border: 1px solid transparent;
-    }
-
-    .btn-primary {
-      color: #0a1024;
-      background: linear-gradient(120deg, #a8b8ff, #7ce7ff);
-      box-shadow: 0 14px 34px rgba(109, 139, 255, 0.35);
-    }
-
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 20px 44px rgba(109, 139, 255, 0.45); }
-
-    .btn-ghost {
-      color: var(--text);
-      border-color: var(--border);
-      background: rgba(255, 255, 255, 0.045);
-    }
-
-    .btn-ghost:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.09); }
-
-    .stats {
-      margin-top: 66px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .stat {
-      padding: 22px 16px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: var(--card);
-    }
-
-    .stat-num {
-      font-size: clamp(24px, 3.4vw, 32px);
+    @keyframes spin { to { transform: rotate(360deg); } }
+    h1 {
+      font-size: clamp(26px, 5vw, 36px);
       font-weight: 800;
-      background: linear-gradient(120deg, #c7d4ff, #8be9ff);
+      letter-spacing: -.5px;
+      background: linear-gradient(115deg, #fff 8%, #b9c6ff 42%, #8be9ff 68%, #c4b5fd 96%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
-
-    .stat-label { color: var(--text-dim); font-size: 13.5px; margin-top: 2px; }
-
-    section { padding: 76px 0; }
-
-    .sec-head { text-align: center; margin-bottom: 46px; }
-
-    .sec-tag {
-      font-size: 13px;
-      letter-spacing: 2px;
-      color: var(--accent);
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-
-    .sec-title {
-      margin-top: 12px;
-      font-size: clamp(27px, 4vw, 40px);
-      font-weight: 800;
-      letter-spacing: -0.6px;
-    }
-
-    .sec-desc {
-      margin: 12px auto 0;
-      max-width: 580px;
-      color: var(--text-dim);
-      font-size: 15.5px;
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 18px;
-    }
-
-    .feature {
-      padding: 28px 26px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: linear-gradient(170deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .feature:hover {
-      transform: translateY(-4px);
-      border-color: rgba(109, 139, 255, 0.4);
-      box-shadow: 0 18px 44px rgba(4, 8, 24, 0.5);
-    }
-
-    .feature-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
-      display: grid;
-      place-items: center;
-      font-size: 21px;
-      background: linear-gradient(135deg, rgba(109, 139, 255, 0.22), rgba(34, 211, 238, 0.16));
-      border: 1px solid rgba(109, 139, 255, 0.28);
-      margin-bottom: 18px;
-    }
-
-    .feature h3 { font-size: 17.5px; margin-bottom: 8px; font-weight: 700; }
-
-    .feature p { color: var(--text-dim); font-size: 14.5px; }
-
-    .stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: center;
-    }
-
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 20px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.045);
+    .sub { color: var(--text-dim); margin-top: 12px; font-size: 15.5px; line-height: 1.65; }
+    .link-box {
+      margin-top: 32px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.045);
       font-size: 14px;
-      color: #cdd6f0;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .chip:hover { border-color: rgba(34, 211, 238, 0.45); transform: translateY(-2px); }
-
-    .chip i {
-      font-style: normal;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-    }
-
-    .cta-box {
-      text-align: center;
-      padding: 64px 28px;
-      border-radius: 26px;
-      border: 1px solid rgba(109, 139, 255, 0.3);
-      background:
-        radial-gradient(520px 220px at 50% 0%, rgba(109, 139, 255, 0.18), transparent 70%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.012));
-      box-shadow: var(--shadow);
-    }
-
-    .cta-box h2 {
-      font-size: clamp(26px, 4vw, 38px);
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      margin-bottom: 14px;
-    }
-
-    .cta-box p {
       color: var(--text-dim);
-      max-width: 520px;
-      margin: 0 auto 30px;
-      font-size: 15.5px;
+      word-break: break-all;
     }
-
-    footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-      padding: 34px 0 40px;
-      margin-top: 20px;
+    .link-box b { color: #9ad9ff; font-weight: 600; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 9px;
+      margin-top: 28px; padding: 13px 32px; border-radius: 999px;
+      font-size: 15px; font-weight: 600; text-decoration: none;
+      color: #0a1024;
+      background: linear-gradient(120deg, #a8b8ff, #7ce7ff);
+      box-shadow: 0 14px 34px rgba(109,139,255,.35);
+      transition: transform .2s ease, box-shadow .2s ease;
     }
-
-    .foot-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      color: var(--text-dim);
-      font-size: 13.5px;
-    }
-
-    .foot-inner a { color: #b9c6ff; text-decoration: none; }
-    .foot-inner a:hover { text-decoration: underline; }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 720px) {
-      .nav-links { display: none; }
-      .stats { grid-template-columns: 1fr; }
-      .hero { padding: 64px 0 40px; }
-      .clock-card { padding: 22px 20px; }
-      .foot-inner { justify-content: center; text-align: center; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
-      .badge .dot { animation: none; }
-      html { scroll-behavior: auto; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 20px 44px rgba(109,139,255,.45); }
+    .countdown {
+      margin-top: 20px; font-size: 13px; color: var(--text-dim);
     }
   </style>
 </head>
 <body>
   <div class="bg-decor"></div>
-
-  <nav>
-    <div class="wrap nav-inner">
-      <a class="logo" href="#top">
-        <span class="logo-mark">✨</span>
-        Hello World
-      </a>
-      <div class="nav-links">
-        <a href="#about">关于本站</a>
-        <a href="#features">功能特性</a>
-        <a href="#stack">技术栈</a>
-        <a class="nav-cta" href="https://github.com/po632/hello-world" target="_blank" rel="noopener">GitHub</a>
-      </div>
+  <div class="wrap">
+    <div class="spinner" aria-hidden="true"></div>
+    <h1>正在为你跳转…</h1>
+    <p class="sub">马上就要离开 hello-world，前往你自己的网站啦 ✨</p>
+    <div class="link-box">
+      目标地址：<b>sunluyi01.rangzijigenghao.online</b>
     </div>
-  </nav>
-
-  <main id="top">
-    <header class="hero wrap">
-      <span class="badge"><span class="dot"></span> Powered by Node.js · 实时在线</span>
-      <h1>Hello World</h1>
-      <p class="hero-sub">
-        我的第一个 AI 网站 —— 从一行 Hello World 开始，连接代码与未来。
-        这里是全新升级的落地页，实时展示服务器时间，让每一次访问都能感受到「正在运行」的生命力。
-      </p>
-
-      <div class="clock-card">
-        <div class="clock-head">
-          <span id="clock-label">当前服务器时间</span>
-          <span class="clock-source" id="clock-source">
-            <span class="dot" style="width:6px;height:6px"></span>
-            <span id="clock-source-text">服务器在线</span>
-          </span>
-        </div>
-        <div class="clock-time" id="clock-time">----/--/-- --:--:--</div>
-        <div class="clock-foot" id="clock-foot">正在同步 · <b>Powered by Node.js</b></div>
-      </div>
-
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="https://github.com/po632/hello-world" target="_blank" rel="noopener">查看源码 →</a>
-        <a class="btn btn-ghost" href="#about">了解更多</a>
-      </div>
-
-      <div class="stats">
-        <div class="stat reveal">
-          <div class="stat-num" id="stat-uptime">00:00:00</div>
-          <div class="stat-label">本次会话运行时长</div>
-        </div>
-        <div class="stat reveal">
-          <div class="stat-num">0</div>
-          <div class="stat-label">第三方依赖</div>
-        </div>
-        <div class="stat reveal">
-          <div class="stat-num">100%</div>
-          <div class="stat-label">开源可复用</div>
-        </div>
-      </div>
-    </header>
-
-    <section id="about" class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-tag">About</div>
-        <h2 class="sec-title">一个从零开始、持续生长的网站</h2>
-        <p class="sec-desc">
-          最初它只是一个展示「当前服务器时间」的小页面，由 Node.js 提供服务端接口。
-          现在，它拥有了更完整的落地页：更清晰的介绍、更现代的视觉、更流畅的交互，
-          同时也保留了最初那份纯粹的 Hello World。
-        </p>
-      </div>
-    </section>
-
-    <section id="features" class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-tag">Features</div>
-        <h2 class="sec-title">为访问者精心打磨的细节</h2>
-      </div>
-      <div class="features">
-        <article class="feature reveal">
-          <div class="feature-icon">🕒</div>
-          <h3>实时服务器时间</h3>
-          <p>通过 Node.js 接口每秒同步时间，静态托管时自动切换为本地时间，保证任何环境下都能正常展示。</p>
-        </article>
-        <article class="feature reveal">
-          <div class="feature-icon">⚡</div>
-          <h3>零依赖极速加载</h3>
-          <p>服务端仅使用 Node.js 内置模块，页面为单文件 HTML，无框架、无构建步骤，打开即用。</p>
-        </article>
-        <article class="feature reveal">
-          <div class="feature-icon">🎨</div>
-          <h3>现代响应式设计</h3>
-          <p>深色渐变视觉与玻璃拟态卡片，自适应手机、平板与桌面，滚动渐入动画让浏览更有节奏。</p>
-        </article>
-        <article class="feature reveal">
-          <div class="feature-icon">🚀</div>
-          <h3>一键持续部署</h3>
-          <p>内置 GitHub Actions 工作流，推送到主分支即自动构建并发布到 GitHub Pages，省心托管。</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="stack" class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-tag">Tech Stack</div>
-        <h2 class="sec-title">简单、可靠、可维护</h2>
-      </div>
-      <div class="stack reveal">
-        <span class="chip"><i></i>Node.js</span>
-        <span class="chip"><i></i>HTML5</span>
-        <span class="chip"><i></i>CSS3</span>
-        <span class="chip"><i></i>JavaScript</span>
-        <span class="chip"><i></i>GitHub Pages</span>
-        <span class="chip"><i></i>GitHub Actions</span>
-      </div>
-    </section>
-
-    <section class="wrap">
-      <div class="cta-box reveal">
-        <h2>从 Hello World 出发</h2>
-        <p>这个网站会继续迭代成长。欢迎前往 GitHub 查看源码、提出建议，或给它点一颗 Star。</p>
-        <a class="btn btn-primary" href="https://github.com/po632/hello-world" target="_blank" rel="noopener">前往 GitHub →</a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap foot-inner">
-      <span>© <span id="year">2026</span> Hello World · 我的第一个 AI 网站</span>
-      <span>✨ Powered by Node.js &amp; GitHub Pages</span>
-    </div>
-  </footer>
-
+    <p class="countdown" id="countdown">如果 3 秒后还没跳转，请点击下方按钮</p>
+    <a class="btn" href="https://sunluyi01.rangzijigenghao.online/">立即前往 →</a>
+  </div>
   <script>
+    // JavaScript 重定向（与 meta refresh 双保险）
+    window.location.replace('https://sunluyi01.rangzijigenghao.online/');
+
+    // 倒计时提示
     (function () {
-      var clockTime = document.getElementById('clock-time');
-      var clockLabel = document.getElementById('clock-label');
-      var clockFoot = document.getElementById('clock-foot');
-      var sourceText = document.getElementById('clock-source-text');
-      var uptimeEl = document.getElementById('stat-uptime');
-      var startAt = Date.now();
-      var serverAvailable = false;
-
-      function pad(n) { return String(n).length < 2 ? '0' + n : String(n); }
-
-      function formatLocal(date) {
-        return date.getFullYear() + '/' + pad(date.getMonth() + 1) + '/' + pad(date.getDate()) +
-          ' ' + pad(date.getHours()) + ':' + pad(date.getMinutes()) + ':' + pad(date.getSeconds());
-      }
-
-      function formatDuration(ms) {
-        var total = Math.floor(ms / 1000);
-        var h = pad(Math.floor(total / 3600));
-        var m = pad(Math.floor((total % 3600) / 60));
-        var s = pad(total % 60);
-        return h + ':' + m + ':' + s;
-      }
-
-      function tickUptime() {
-        if (uptimeEl) uptimeEl.textContent = formatDuration(Date.now() - startAt);
-      }
-
-      function markServerOnline() {
-        if (serverAvailable) return;
-        serverAvailable = true;
-        sourceText.textContent = '服务器在线';
-      }
-
-      function markFallback() {
-        if (serverAvailable) return;
-        sourceText.textContent = '静态模式';
-        clockLabel.textContent = '当前本地时间';
-        clockFoot.innerHTML = '接口不可用 · 已切换为本地时间 · <b>Static Hosting</b>';
-      }
-
-      function syncTime() {
-        fetch('/api/time', { cache: 'no-store' })
-          .then(function (res) {
-            if (!res.ok) throw new Error('http ' + res.status);
-            return res.json();
-          })
-          .then(function (data) {
-            if (data && data.time) {
-              clockTime.textContent = data.time;
-              markServerOnline();
-            } else {
-              throw new Error('bad payload');
-            }
-          })
-          .catch(function () {
-            markFallback();
-            clockTime.textContent = formatLocal(new Date());
-          });
-      }
-
-      function localTick() {
-        if (!serverAvailable) {
-          clockTime.textContent = formatLocal(new Date());
+      var seconds = 3;
+      var el = document.getElementById('countdown');
+      if (!el) return;
+      var timer = setInterval(function () {
+        seconds--;
+        if (seconds <= 0) {
+          clearInterval(timer);
+          return;
         }
-      }
-
-      syncTime();
-      setInterval(syncTime, 1000);
-      setInterval(localTick, 1000);
-      setInterval(tickUptime, 1000);
-      tickUptime();
-
-      var yearEl = document.getElementById('year');
-      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-      var revealEls = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              io.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12 });
-        revealEls.forEach(function (el) { io.observe(el); });
-      } else {
-        revealEls.forEach(function (el) { el.classList.add('visible'); });
-      }
+        el.textContent = seconds + ' 秒后自动跳转…';
+      }, 1000);
     })();
   </script>
 </body>
